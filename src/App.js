@@ -1,4 +1,4 @@
-﻿// src/App.js
+// src/App.js
 import { useState } from 'react';
 import './App.css';
 
@@ -71,18 +71,18 @@ function Game() {
 
   const moves = history.map((step, move) => {
     const location = step.location ?? '';
-    const description = move ? `Bạn đang ở nước #${move}` : 'Bắt đầu ván';
+    const description = move ? `You are at move #${move}` : 'Game start';
     const isCurrent = move === currentMove;
 
     if (isCurrent) {
       const message = move
-        ? `Bạn đang ở nước #${move} ${location}`.trim()
-        : 'Bạn đang ở nước #0 (bắt đầu)';
+        ? `You are at move #${move} ${location}`.trim()
+        : 'You are at move #0 (start)';
       return (
         <li key={move} className="move move-current">
           <div className="move-pill">
             <span className="move-step">{message}</span>
-            <span className="move-badge">hiện tại</span>
+            <span className="move-badge">current</span>
           </div>
         </li>
       );
@@ -105,16 +105,16 @@ function Game() {
   const orderedMoves = isAscending ? moves : [...moves].reverse();
   const noMovesLeft = currentSquares.every(Boolean);
   const statusMessage = winner
-    ? `Người thắng: ${winner}`
+    ? `Winner: ${winner}`
     : noMovesLeft
-    ? 'Kết quả: Hòa'
-    : `Lượt tiếp: ${xIsNext ? 'X' : 'O'}`;
+    ? 'Result: Draw'
+    : `Next player: ${xIsNext ? 'X' : 'O'}`;
 
   const helperText = winner
-    ? 'Ba ô liên tiếp! Các ô phát sáng chính là đường chiến thắng.'
+    ? 'Three in a row! The glowing tiles show the winning path.'
     : noMovesLeft
-    ? 'Hết nước đi -- bấm "Chơi lại" để bắt đầu ván mới.'
-    : `Đến lượt ${xIsNext ? 'X' : 'O'}. Hãy chọn một ô trống để đánh.`;
+    ? 'No moves left -- hit "Restart game" to play again.'
+    : `It's ${xIsNext ? 'X' : 'O'}'s turn. Tap any empty square to play.`;
 
   const statusClasses = ['status-pill'];
   if (winner) {
@@ -134,26 +134,26 @@ function Game() {
       <div className="glass-card">
         <header className="game-header">
           <div>
-            <p className="eyebrow">Luyện React</p>
-            <h1>Caro Deluxe</h1>
+            <p className="eyebrow">React practice</p>
+            <h1>Tic Tac Toe Deluxe</h1>
           </div>
           <div className="status-card">
-            <span className="status-label">Trạng thái</span>
+            <span className="status-label">Status</span>
             <span className={statusClasses.join(' ')}>{statusMessage}</span>
           </div>
         </header>
 
         <div className="stats-grid">
           <div className="stat-card">
-            <span className="stat-label">Số nước đã đánh</span>
+            <span className="stat-label">Moves played</span>
             <span className="stat-value">{totalMoves}</span>
           </div>
           <div className="stat-card">
-            <span className="stat-label">Số ô X</span>
+            <span className="stat-label">X tiles</span>
             <span className="stat-value stat-x">{xCount}</span>
           </div>
           <div className="stat-card">
-            <span className="stat-label">Số ô O</span>
+            <span className="stat-label">O tiles</span>
             <span className="stat-value stat-o">{oCount}</span>
           </div>
         </div>
@@ -175,15 +175,15 @@ function Game() {
                 className="ghost-btn"
                 onClick={() => setIsAscending((prev) => !prev)}
               >
-                Sắp xếp nước đi:{' '}
-                {isAscending ? 'Cũ -> Mới' : 'Mới -> Cũ'}
+                Sort moves:{' '}
+                {isAscending ? 'oldest -> newest' : 'newest -> oldest'}
               </button>
               <button
                 type="button"
                 className="ghost-btn"
                 onClick={() => jumpTo(0)}
               >
-                Chơi lại
+                Restart game
               </button>
             </div>
             <ol className="moves-list">{orderedMoves}</ol>
